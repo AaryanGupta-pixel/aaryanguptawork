@@ -50,7 +50,6 @@ body {
   padding: 0 1.5rem;
 }
 
-/* Animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -62,20 +61,8 @@ body {
   }
 }
 
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); }
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 @keyframes float {
@@ -83,11 +70,6 @@ body {
   50% { transform: translateY(-20px); }
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Header/Nav */
 header {
   padding: 1.5rem 0;
   backdrop-filter: blur(20px);
@@ -133,7 +115,6 @@ nav {
   color: var(--accent);
 }
 
-/* Hero */
 .hero {
   padding: 5rem 0;
   text-align: center;
@@ -221,7 +202,6 @@ nav {
   letter-spacing: 0.5px;
 }
 
-/* Buttons */
 .btn {
   padding: 14px 32px;
   border-radius: var(--radius);
@@ -246,17 +226,6 @@ nav {
   box-shadow: 0 15px 40px rgba(0, 212, 255, 0.5);
 }
 
-.btn-secondary {
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-}
-
-.btn-secondary:hover {
-  background: rgba(0, 212, 255, 0.1);
-}
-
-/* Sections */
 .section {
   padding: 5rem 0;
   border-bottom: 1px solid var(--border);
@@ -295,7 +264,6 @@ nav {
   line-height: 1.8;
 }
 
-/* How it works */
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -317,23 +285,6 @@ nav {
   border-color: var(--accent);
   transform: translateY(-5px);
   box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
-}
-
-.step-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--gradient-1);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: -1;
-}
-
-.step-card:hover::before {
-  opacity: 0.05;
 }
 
 .step-num {
@@ -358,7 +309,6 @@ nav {
   line-height: 1.7;
 }
 
-/* Tabs */
 .niche-tabs {
   display: flex;
   gap: 1rem;
@@ -391,7 +341,6 @@ nav {
   color: #000;
 }
 
-/* Post cards */
 .post-card {
   background: linear-gradient(135deg, rgba(37, 37, 37, 0.6) 0%, rgba(25, 25, 25, 0.6) 100%);
   border: 1px solid var(--border);
@@ -485,7 +434,6 @@ nav {
   color: var(--text-muted);
 }
 
-/* Audit rows */
 .audit-row {
   display: flex;
   align-items: flex-start;
@@ -528,7 +476,6 @@ nav {
   line-height: 1.7;
 }
 
-/* AI box */
 .ai-box {
   background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(102, 126, 234, 0.05) 100%);
   border: 1px solid var(--accent);
@@ -613,7 +560,6 @@ select:focus {
   box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
 }
 
-/* Pricing */
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -712,7 +658,6 @@ select:focus {
   font-size: 16px;
 }
 
-/* CTA */
 .cta-sec {
   padding: 3rem 0;
 }
@@ -754,7 +699,6 @@ select:focus {
   margin-top: 1rem;
 }
 
-/* Footer */
 .footer {
   padding: 3rem 0;
   border-top: 1px solid var(--border);
@@ -772,7 +716,6 @@ select:focus {
   font-weight: 600;
 }
 
-/* Spinner */
 .spinner {
   display: inline-block;
   width: 14px;
@@ -785,7 +728,6 @@ select:focus {
   margin-right: 8px;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .hero h1 {
     font-size: 36px;
@@ -819,7 +761,6 @@ select:focus {
 </head>
 <body>
 
-<!-- Header -->
 <header>
   <div class="container">
     <nav>
@@ -833,7 +774,6 @@ select:focus {
   </div>
 </header>
 
-<!-- Hero -->
 <section class="hero">
   <div class="container">
     <div class="hero-badge">🚀 LinkedIn Ghostwriter & AI Automation</div>
@@ -865,7 +805,6 @@ select:focus {
   </div>
 </section>
 
-<!-- How it works -->
 <section class="section" id="how-it-works">
   <div class="container">
     <div class="section-header">
@@ -899,7 +838,6 @@ select:focus {
   </div>
 </section>
 
-<!-- Profile Audit -->
 <section class="section">
   <div class="container">
     <div class="section-header">
@@ -946,7 +884,6 @@ select:focus {
   </div>
 </section>
 
-<!-- Sample Posts -->
 <section class="section" id="samples">
   <div class="container">
     <div class="section-header">
@@ -1053,7 +990,6 @@ What's the most uncomfortable feedback that turned out to be gold?</div>
         </div>
       </div>
 
-      <!-- AI Post Generator -->
       <div class="ai-box">
         <div class="ai-label">✨ Live post generator — powered by Claude AI</div>
         <div style="display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap">
@@ -1078,7 +1014,6 @@ What's the most uncomfortable feedback that turned out to be gold?</div>
   </div>
 </section>
 
-<!-- Pricing -->
 <section class="section" id="pricing">
   <div class="container">
     <div class="section-header">
@@ -1133,7 +1068,6 @@ What's the most uncomfortable feedback that turned out to be gold?</div>
   </div>
 </section>
 
-<!-- CTA -->
 <section class="cta-sec" id="cta">
   <div class="container">
     <div class="cta-card">
@@ -1145,7 +1079,6 @@ What's the most uncomfortable feedback that turned out to be gold?</div>
   </div>
 </section>
 
-<!-- Footer -->
 <footer class="footer">
   <div class="container">
     <p>Built by <strong>Aaryan</strong> · LinkedIn Ghostwriter & AI Automation Builder<br>📍 Lucknow, India · 🎓 Google Campus Ambassador</p>
