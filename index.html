@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aaryan — LinkedIn Ghostwriter & AI Automation Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --card: #252525;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --text-muted: #808080;
+  --accent: #00d4ff;
+  --accent-dark: #0099cc;
+  --accent-light: #33e5ff;
+  --success: #00d084;
+  --gradient-1: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+  --gradient-2: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-3: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --radius: 12px;
+  --radius-lg: 16px;
+  --font: 'Inter', sans-serif;
+  --font-display: 'Sora', sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Header/Nav */
+header {
+  padding: 1.5rem 0;
+  backdrop-filter: blur(20px);
+  background: rgba(15, 15, 15, 0.8);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: var(--font-display);
+  letter-spacing: -1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* Hero */
+.hero {
+  padding: 5rem 0;
+  text-align: center;
+  animation: fadeInUp 1s ease;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 8px 16px;
+  border-radius: 50px;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+}
+
+.hero h1 {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  background: linear-gradient(135deg, #ffffff 0%, #b0b0b0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-highlight {
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 1.5rem auto 3rem;
+  line-height: 1.8;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border);
+}
+
+.stat {
+  animation: fadeInUp 1s ease;
+  animation-fill-mode: both;
+}
+
+.stat:nth-child(2) { animation-delay: 0.1s; }
+.stat:nth-child(3) { animation-delay: 0.2s; }
+.stat:nth-child(4) { animation-delay: 0.3s; }
+
+.stat-num {
+  font-size: 36px;
+  font-weight: 800;
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: var(--font-display);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Buttons */
+.btn {
+  padding: 14px 32px;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: var(--gradient-1);
+  color: #000;
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px rgba(0, 212, 255, 0.5);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 212, 255, 0.1);
+}
+
+/* Sections */
+.section {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.section h2 {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  line-height: 1.2;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* How it works */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.step-card {
+  background: linear-gradient(135deg, rgba(37, 37, 37, 0.5) 0%, rgba(25, 25, 25, 0.5) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.8s ease;
+}
+
+.step-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+}
+
+.step-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gradient-1);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.step-card:hover::before {
+  opacity: 0.05;
+}
+
+.step-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.step-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+}
+
+.step-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Tabs */
+.niche-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 10px 24px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  background: transparent;
+  font-family: var(--font);
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tab.active {
+  background: var(--gradient-1);
+  border-color: var(--accent);
+  color: #000;
+}
+
+/* Post cards */
+.post-card {
+  background: linear-gradient(135deg, rgba(37, 37, 37, 0.6) 0%, rgba(25, 25, 25, 0.6) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  display: none;
+  animation: fadeInUp 0.8s ease;
+}
+
+.post-card.active {
+  display: block;
+}
+
+.post-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  animation: float 3s ease-in-out infinite;
+}
+
+.avatar.a {
+  background: var(--gradient-1);
+  color: #000;
+}
+
+.avatar.s {
+  background: var(--gradient-2);
+  color: #fff;
+}
+
+.avatar.e {
+  background: var(--gradient-3);
+  color: #fff;
+}
+
+.pname {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+.ptitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.pbody {
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.phook {
+  font-weight: 700;
+  font-size: 16px;
+  display: block;
+  margin-bottom: 1rem;
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: var(--font-display);
+}
+
+.pfoot {
+  display: flex;
+  gap: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.react {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Audit rows */
+.audit-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(37, 37, 37, 0.4) 0%, rgba(25, 25, 25, 0.4) 100%);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.audit-row:hover {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, rgba(37, 37, 37, 0.6) 0%, rgba(25, 25, 25, 0.6) 100%);
+}
+
+.audit-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  background: var(--gradient-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 24px;
+}
+
+.audit-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+}
+
+.audit-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* AI box */
+.ai-box {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(102, 126, 234, 0.05) 100%);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-top: 2rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.ai-box:hover {
+  border-color: var(--accent-light);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.15);
+}
+
+.ai-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ai-output {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  min-height: 80px;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.gen-btn {
+  margin-top: 1rem;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  font-size: 13px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font);
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.gen-btn:hover:not(:disabled) {
+  background: rgba(0, 212, 255, 0.1);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.gen-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+select {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+select:hover {
+  border-color: var(--accent);
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+/* Pricing */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.plan {
+  background: linear-gradient(135deg, rgba(37, 37, 37, 0.5) 0%, rgba(25, 25, 25, 0.5) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.plan:hover {
+  border-color: var(--accent);
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(0, 212, 255, 0.15);
+}
+
+.plan.featured {
+  border: 2px solid var(--accent);
+  transform: scale(1.05);
+  z-index: 10;
+}
+
+.plan.featured:hover {
+  transform: scale(1.05) translateY(-10px);
+}
+
+.plan-badge {
+  display: inline-block;
+  background: var(--gradient-1);
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.plan-name {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+}
+
+.plan-price {
+  font-size: 40px;
+  font-weight: 800;
+  margin: 1rem 0 0.5rem;
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: var(--font-display);
+}
+
+.plan-price span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.plan-inr {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.plan-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.plan-item {
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  line-height: 1.6;
+}
+
+.ck {
+  color: var(--success);
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* CTA */
+.cta-sec {
+  padding: 3rem 0;
+}
+
+.cta-card {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(102, 126, 234, 0.1) 100%);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.cta-card:hover {
+  box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2);
+}
+
+.cta-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+}
+
+.cta-sub {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  line-height: 1.8;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.trial-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 1rem;
+}
+
+/* Footer */
+.footer {
+  padding: 3rem 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.footer strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .section h2 {
+    font-size: 28px;
+  }
+
+  .plan.featured {
+    transform: scale(1);
+  }
+
+  .plan.featured:hover {
+    transform: translateY(-10px);
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    padding: 3rem 0;
+  }
+
+  .section {
+    padding: 3rem 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">✨ Aaryan</div>
+      <ul class="nav-links">
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#samples">Samples</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">🚀 LinkedIn Ghostwriter & AI Automation</div>
+    <h1>Your LinkedIn presence, <span class="hero-highlight">handled.</span><br>Your workflows, <span class="hero-highlight">automated.</span></h1>
+    <p>I write content that builds authority and craft AI systems that save time — so you can focus on growing your business.</p>
+    
+    <div style="margin-top: 2rem;">
+      <a href="#cta" class="btn btn-primary">Start Free Trial →</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">16</div>
+        <div class="stat-label">Posts/month</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$250</div>
+        <div class="stat-label">Starting price</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">48hr</div>
+        <div class="stat-label">First draft turnaround</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Done for you</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">The Process</div>
+      <h2>How it works</h2>
+      <p>Simple 4-step system to transform your LinkedIn presence</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">Step 01</div>
+        <div class="step-title">🔍 Profile Audit</div>
+        <div class="step-desc">I review your LinkedIn end to end — headline, about section, featured posts, positioning. You get a full report with exact fixes.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 02</div>
+        <div class="step-title">💡 Content Strategy</div>
+        <div class="step-desc">Based on your goals and audience, I build a monthly content calendar — topics, post types, and hooks that attract your ideal client.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 03</div>
+        <div class="step-title">✍️ Writing & Scheduling</div>
+        <div class="step-desc">I write all 16 posts in your voice, format them for LinkedIn's algorithm, and schedule everything. You just approve and show up.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 04</div>
+        <div class="step-title">📈 Monthly Review</div>
+        <div class="step-desc">Every month I review what performed, what didn't, and refine the strategy. Your content keeps getting sharper over time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Profile Audit -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Optimization</div>
+      <h2>Profile Audit — What's Included</h2>
+    </div>
+
+    <div style="max-width: 800px; margin: 0 auto;">
+      <div class="audit-row">
+        <div class="audit-icon">🪪</div>
+        <div>
+          <div class="audit-title">Headline Rewrite</div>
+          <div class="audit-desc">Your headline is your billboard. I rewrite it to communicate exactly who you help and why they should care — in under 220 characters.</div>
+        </div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-icon">📄</div>
+        <div>
+          <div class="audit-title">About Section Overhaul</div>
+          <div class="audit-desc">Most about sections read like a resume. I rewrite yours as a story that builds trust and ends with a clear call to action.</div>
+        </div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-icon">⭐</div>
+        <div>
+          <div class="audit-title">Featured Section Strategy</div>
+          <div class="audit-desc">What you pin matters. I identify the 1–3 pieces of content or links that convert profile visitors into inbound leads.</div>
+        </div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-icon">🔎</div>
+        <div>
+          <div class="audit-title">SEO & Keyword Optimization</div>
+          <div class="audit-desc">LinkedIn is a search engine. I embed the right keywords so your profile surfaces when your ideal clients search for what you do.</div>
+        </div>
+      </div>
+
+      <div class="ai-box">
+        <div class="ai-label">✨ AI-generated audit sample — powered by Claude</div>
+        <div class="ai-output" id="audit-out">Click below to generate a live LinkedIn profile audit example powered by Claude AI.</div>
+        <button class="gen-btn" id="audit-btn" onclick="generateAudit()">⚡ Generate sample audit</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sample Posts -->
+<section class="section" id="samples">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Portfolio</div>
+      <h2>Sample Posts — By Niche</h2>
+      <p>Real examples that drive engagement and build authority</p>
+    </div>
+
+    <div style="max-width: 900px; margin: 0 auto;">
+      <div class="niche-tabs">
+        <button class="tab active" onclick="switchTab('agency',this)">Agency Owner</button>
+        <button class="tab" onclick="switchTab('saas',this)">SaaS Founder</button>
+        <button class="tab" onclick="switchTab('ecom',this)">D2C Brand</button>
+      </div>
+
+      <div class="post-card active" id="post-agency">
+        <div class="post-head">
+          <div class="avatar a">JM</div>
+          <div>
+            <div class="pname">James Mitchell</div>
+            <div class="ptitle">Founder, Scale Media · 7-figure SMMA</div>
+          </div>
+        </div>
+        <div class="pbody"><span class="phook">I fired our biggest client. Best decision I ever made.</span>They paid $12,000/month. They also sent 47 Slack messages on weekends and made my team dread Mondays.
+
+Here's what I've learned — "good" clients vs. "expensive" clients:
+
+A good client trusts your process.
+An expensive client questions every line item.
+
+A good client says "here's the goal."
+An expensive client says "here's exactly how to do it."
+
+We replaced that $12k client with two at $6k each — felt like a breath of fresh air.
+
+Revenue stayed the same. Team morale tripled.
+
+The math of agency life isn't always about adding more.
+Sometimes it's about removing the wrong thing.
+
+Who else has fired a client and never looked back? 👇</div>
+        <div class="pfoot">
+          <div class="react">👍 847 reactions</div>
+          <div class="react">💬 93 comments</div>
+        </div>
+      </div>
+
+      <div class="post-card" id="post-saas">
+        <div class="post-head">
+          <div class="avatar s">SR</div>
+          <div>
+            <div class="pname">Sarah Rowe</div>
+            <div class="ptitle">CEO, Flowmatic · B2B SaaS</div>
+          </div>
+        </div>
+        <div class="pbody"><span class="phook">$0 to $30K MRR. Zero ad spend. Here's exactly how:</span>We launched with $8K in savings and no marketing budget.
+
+Everyone said you need paid ads to grow SaaS. We didn't have that option.
+
+→ Month 1–3: Answered questions daily in niche Slack communities. No pitching.
+→ Month 4–6: Wrote customer case studies. The stories spread.
+→ Month 7–9: Launched a free tool. 4,000 signups.
+→ Month 10–18: Word of mouth kicked in. NPS hit 71.
+
+$30K MRR. 214 customers. Still zero ad spend.
+
+The lesson: distribution is a product decision, not a marketing one.
+
+What's the best free growth tactic you've seen?</div>
+        <div class="pfoot">
+          <div class="react">👍 1.2K reactions</div>
+          <div class="react">💬 142 comments</div>
+        </div>
+      </div>
+
+      <div class="post-card" id="post-ecom">
+        <div class="post-head">
+          <div class="avatar e">NK</div>
+          <div>
+            <div class="pname">Nina Kapoor</div>
+            <div class="ptitle">Founder, Lumière Skincare · D2C</div>
+          </div>
+        </div>
+        <div class="pbody"><span class="phook">My skincare brand almost died in month 3. One email saved it.</span>We sold out our first batch in 72 hours. Then the refunds came.
+
+Repeat purchase rate: 11%. Industry average: 30%+.
+
+I sent a personal email to every customer who hadn't reordered. 340 emails. No template.
+
+One question: "What stopped you from coming back?"
+
+67% said the same thing: the packaging leaked.
+
+Not the formula. Not the price. The box.
+
+Fixed it in 3 weeks. Repeat rate jumped to 34%.
+
+Your angriest customers are your most valuable advisors — if you're brave enough to ask.
+
+What's the most uncomfortable feedback that turned out to be gold?</div>
+        <div class="pfoot">
+          <div class="react">👍 2.1K reactions</div>
+          <div class="react">💬 218 comments</div>
+        </div>
+      </div>
+
+      <!-- AI Post Generator -->
+      <div class="ai-box">
+        <div class="ai-label">✨ Live post generator — powered by Claude AI</div>
+        <div style="display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap">
+          <select id="niche-sel" style="flex:1;min-width:150px">
+            <option>Marketing agency owner</option>
+            <option>SaaS founder</option>
+            <option>D2C brand owner</option>
+            <option>Business coach</option>
+            <option>Consultant</option>
+          </select>
+          <select id="topic-sel" style="flex:1;min-width:150px">
+            <option>A failure lesson</option>
+            <option>A counterintuitive insight</option>
+            <option>A client win story</option>
+            <option>A mindset shift</option>
+          </select>
+        </div>
+        <div class="ai-output" id="post-out">Select a niche and topic above, then generate a live sample post written by AI.</div>
+        <button class="gen-btn" id="post-btn" onclick="generatePost()">✦ Generate post with AI</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Pricing</div>
+      <h2>Choose Your Plan</h2>
+      <p>Flexible options to fit your business needs</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="plan">
+        <div class="plan-name">Profile Audit</div>
+        <div class="plan-price">$75 <span>one-time</span></div>
+        <div class="plan-inr">or ₹3,000</div>
+        <div class="plan-items">
+          <div class="plan-item"><span class="ck">✓</span>Full profile review</div>
+          <div class="plan-item"><span class="ck">✓</span>Headline + about rewrite</div>
+          <div class="plan-item"><span class="ck">✓</span>Keyword optimisation</div>
+          <div class="plan-item"><span class="ck">✓</span>Featured section strategy</div>
+          <div class="plan-item"><span class="ck">✓</span>Delivered in 48 hours</div>
+        </div>
+      </div>
+
+      <div class="plan featured">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Ghostwriting</div>
+        <div class="plan-price">$250 <span>/month</span></div>
+        <div class="plan-inr">or ₹10,000/month</div>
+        <div class="plan-items">
+          <div class="plan-item"><span class="ck">✓</span>16 posts/month</div>
+          <div class="plan-item"><span class="ck">✓</span>Full content strategy</div>
+          <div class="plan-item"><span class="ck">✓</span>Formatted and scheduled</div>
+          <div class="plan-item"><span class="ck">✓</span>Written in your voice</div>
+          <div class="plan-item"><span class="ck">✓</span>Monthly performance review</div>
+          <div class="plan-item"><span class="ck">✓</span>First week free</div>
+        </div>
+      </div>
+
+      <div class="plan">
+        <div class="plan-name">Full Stack</div>
+        <div class="plan-price">$400 <span>/month</span></div>
+        <div class="plan-inr">or ₹16,000/month</div>
+        <div class="plan-items">
+          <div class="plan-item"><span class="ck">✓</span>Everything in ghostwriting</div>
+          <div class="plan-item"><span class="ck">✓</span>Profile audit included</div>
+          <div class="plan-item"><span class="ck">✓</span>AI workflow automation</div>
+          <div class="plan-item"><span class="ck">✓</span>n8n / Zapier setup</div>
+          <div class="plan-item"><span class="ck">✓</span>WhatsApp reports</div>
+          <div class="plan-item"><span class="ck">✓</span>Priority support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" id="cta">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-title">First week is completely free</div>
+      <div class="cta-sub">No commitment. See the quality of writing before you pay anything. If you don't love it, you owe nothing.</div>
+      <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn btn-primary">Book a free discovery call →</a>
+      <div class="trial-note">⏱️ Takes 10 minutes · 📋 No long-term contract · ❌ Cancel anytime</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <p>Built by <strong>Aaryan</strong> · LinkedIn Ghostwriter & AI Automation Builder<br>📍 Lucknow, India · 🎓 Google Campus Ambassador</p>
+  </div>
+</footer>
+
+<script>
+function switchTab(n, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.post-card').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('post-' + n).classList.add('active');
+}
+
+async function generateAudit() {
+  const out = document.getElementById('audit-out');
+  const btn = document.getElementById('audit-btn');
+  btn.disabled = true;
+  out.innerHTML = '<span class="spinner"></span>Generating audit sample...';
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: `You are a LinkedIn profile auditor. Write a short, hyper-realistic LinkedIn profile audit for a fictional marketing agency owner named "Alex Carter". Format it like a professional consultant's report. Include:
+1. Current headline (make one up that is mediocre)
+2. What is wrong with it (2 lines)
+3. Rewritten headline (make it compelling)
+4. One key fix for their About section
+Keep it under 180 words. Write in a direct, no-fluff tone. No markdown headers, use plain text with labels like "Current headline:" etc.`
+        }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.map(i => i.text || '').join('');
+    out.textContent = text || 'Could not generate. Please try again.';
+  } catch (e) {
+    out.textContent = 'Generation failed. Please try again.';
+  }
+  btn.disabled = false;
+}
+
+async function generatePost() {
+  const out = document.getElementById('post-out');
+  const btn = document.getElementById('post-btn');
+  const niche = document.getElementById('niche-sel').value;
+  const topic = document.getElementById('topic-sel').value;
+  btn.disabled = true;
+  out.innerHTML = '<span class="spinner"></span>Writing your post...';
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: `Write a viral LinkedIn post for a ${niche} about ${topic}.
+
+Rules:
+- Start with a powerful single-line hook (a bold statement, not a question)
+- Use short punchy paragraphs, max 2 lines each
+- Include a real specific story or example with numbers
+- End with an engaging question to drive comments
+- Tone: authentic, direct, no corporate jargon
+- Length: 150-200 words
+- No hashtags
+- No emojis except one at the very end
+- Plain text only, no markdown`
+        }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.map(i => i.text || '').join('');
+    out.textContent = text || 'Could not generate. Please try again.';
+  } catch (e) {
+    out.textContent = 'Generation failed. Please try again.';
+  }
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>
